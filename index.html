@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MichelBurger – Częstochowa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              300: '#fde68a',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            dark: {
+              900: '#0a0a0a',
+              800: '#111111',
+              700: '#1a1a1a',
+              600: '#222222',
+              500: '#2a2a2a',
+            }
+          },
+          fontFamily: {
+            display: ['Bebas Neue', 'sans-serif'],
+            body: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { scroll-behavior: smooth; }
+
+    body {
+      background-color: #0a0a0a;
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* Gold gradient text */
+    .gold-text {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 40%, #fde68a 70%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Navbar blur */
+    .navbar-blur {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(10, 10, 10, 0.85);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.15);
+    }
+
+    /* Hero background */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(251, 191, 36, 0.05) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0a0a 0%, #111111 50%, #0a0a0a 100%);
+    }
+
+    /* Animated underline on logo */
+    .logo-underline {
+      position: relative;
+    }
+    .logo-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .logo-underline:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* CTA primary button */
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0a0a0a;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .btn-gold:hover::before { opacity: 1; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(245, 158, 11, 0.35); }
+    .btn-gold span { position: relative; z-index: 1; }
+
+    /* CTA outline button */
+    .btn-outline {
+      border: 1.5px solid rgba(251, 191, 36, 0.6);
+      color: #fbbf24;
+      transition: all 0.3s ease;
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: rgba(251, 191, 36, 0.08);
+      border-color: #fbbf24;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.15);
+    }
+
+    /* Menu card */
+    .menu-card {
+      background: linear-gradient(145deg, #1a1a1a, #111111);
+      border: 1px solid rgba(251, 191, 36, 0.1);
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(251, 191, 36, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(245, 158, 11, 0.08);
+    }
+    .menu-card:hover::before { opacity: 1; }
+
+    /* Price badge */
+    .price-badge {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.1));
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fbbf24;
+    }
+
+    /* Section divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.3), transparent);
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transform-origin: top;
+    }
+    #mobile-menu.hidden {
+      opacity: 0;
+      transform: scaleY(0);
+      pointer-events: none;
+    }
+    #mobile-menu:not(.hidden) {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    /* Floating badge on hero */
+    .hero-badge {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Scroll animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      background: #080808;
+      border-top: 1px solid rgba(251, 191, 36, 0.1);
+    }
+
+    /* Burger emoji decorative */
+    .hero-emoji {
+      filter: drop-shadow(0 0 30px rgba(245, 158, 11, 0.4));
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    /* Decorative large text in bg */
+    .bg-text {
+      font-family: 'Bebas Neue', sans-serif;
+      color: rgba(245, 158, 11, 0.03);
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Nav links */
+    .nav-link {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.875rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+      font-weight: 500;
+    }
+    .nav-link:hover { color: #fbbf24; }
+
+    /* Dot separator */
+    .dot { color: rgba(245, 158, 11, 0.5); }
+
+    /* Staggered animation delays */
+    .delay-100 { transition-delay: 0.1s; }
+    .delay-200 { transition-delay: 0.2s; }
+    .delay-300 { transition-delay: 0.3s; }
+    .delay-400 { transition-delay: 0.4s; }
+    .delay-500 { transition-delay: 0.5s; }
+  </style>
+</head>
+<body class="text-white">
+
+  <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+  <nav class="navbar-blur fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#" class="logo-underline flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/30">
+            <span class="text-dark-900 font-bold text-sm" style="font-family:'Bebas Neue'">M</span>
+          </div>
+          <span class="font-display text-2xl tracking-widest gold-text">MichelBurger</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#menu" class="nav-link">Menu</a>
+          <a href="#kontakt" class="nav-link">Kontakt</a>
+          <a href="tel:603277353" class="btn-gold rounded-full px-5 py-2 text-sm flex items-center gap-2">
+            <span><i class="fa-solid fa-phone text-xs"></i> Zadzwoń</span>
+          </a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-2 group" aria-label="Menu">
+          <span class="hamburger-line block w-6 h-0.5 bg-gold-400 transition-all duration-300 group-aria-expanded:rotate-45 group-aria-expanded:translate-y-2"></span>
+          <span class="hamburger-line block w-6 h-0.5 bg-gold-400 transition-all duration-300"></span>
+          <span class="hamburger-line block w-4 h-0.5 bg-gold-400 transition-all duration-300 ml-auto"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden navbar-blur border-t border-gold-500/10">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-1">
+        <a href="#menu" class="nav-link py-3 px-4 rounded-lg hover:bg-gold-500/5 block" onclick="closeMenu()">
+          <i class="fa-solid fa-utensils mr-3 text-gold-500 text-xs"></i>Menu
+        </a>
+        <a href="#kontakt" class="nav-link py-3 px-4 rounded-lg hover:bg-gold-500/5 block" onclick="closeMenu()">
+          <i class="fa-solid fa-location-dot mr-3 text-gold-500 text-xs"></i>Kontakt
+        </a>
+        <a href="tel:603277353" class="nav-link py-3 px-4 rounded-lg hover:bg-gold-500/5 block">
+          <i class="fa-solid fa-phone mr-3 text-gold-500 text-xs"></i>603 277 353
+        </a>
+        <a href="https://www.pyszne.pl/pl/menu/michel-burger-pizza" target="_blank" class="nav-link py-3 px-4 rounded-lg hover:bg-gold-500/5 block">
+          <i class="fa-solid fa-bag-shopping mr-3 text-gold-500 text-xs"></i>Zamów przez Pyszne.pl
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+  <section class="hero-bg min-h-screen flex flex-col items-center justify-center relative pt-16 overflow-hidden">
+
+    <!-- Decorative large bg text -->
+    <div class="absolute inset-0 flex items-center justify-center overflow-hidden select-none pointer-events-none">
+      <span class="bg-text text-[22vw] md:text-[18vw] whitespace-nowrap">BURGER</span>
+    </div>
+
+    <!-- Decorative circles -->
+    <div class="absolute top-1/4 -left-32 w-64 h-64 rounded-full bg-gold-500/5 blur-3xl"></div>
+    <div class="absolute bottom-1/4 -right-32 w-80 h-80 rounded-full bg-gold-400/4 blur-3xl"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 hero-badge rounded-full px-4 py-1.5 mb-8 fade-up visible">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+        <span class="text-gold-300 text-xs font-medium uppercase tracking-widest">Częstochowa · Otwarte dziś</span>
+      </div>
+
+      <!-- Main heading -->
+      <h1 class="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl leading-none tracking-wide mb-6 fade-up visible delay-100">
+        <span class="block text-white">PRAWDZIWE</span>
+        <span class="block gold-text">WOŁOWE</span>
+        <span class="block text-white">BURGERY</span>
+      </h1>
+
+      <p class="text-gray-400 text-base sm:text-lg md:text-xl max-w-xl mx-auto mb-3 fade-up visible delay-200 leading-relaxed">
+        w Sercu <span class="text-gold-400 font-semibold">Częstochowy</span>
+      </p>
+      <p class="text-gray-500 text-sm md:text-base max-w-lg mx-auto mb-10 fade-up visible delay-200 leading-relaxed">
+        Rzemieślnicze burgery z wołowiny premium, pieczone bułki brioche<br class="hidden sm:block"/> i autorskie sosy. Każdy kęs mówi sam za siebie.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-up visible delay-300">
+        <a href="tel:603277353" class="btn-gold rounded-full px-7 py-3.5 text-sm sm:text-base flex items-center gap-3 w-full sm:w-auto justify-center">
+          <span><i class="fa-solid fa-phone"></i></span>
+          <span>Zadzwoń: 603 277 353</span>
+        </a>
+        <a href="https://www.pyszne.pl/pl/menu/michel-burger-pizza" target="_blank" rel="noopener" class="btn-outline rounded-full px-7 py-3.5 text-sm sm:text-base flex items-center gap-3 w-full sm:w-auto justify-center font-medium">
+          <i class="fa-solid fa-bag-shopping"></i>
+          Zamów przez Pyszne.pl
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="mt-14 flex items-center justify-center gap-6 sm:gap-10 fade-up visible delay-400">
+        <div class="text-center">
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════ MENU ═══════════════════════════ -->
+  <section id="menu" class="py-20 sm:py-28" style="background: linear-gradient(180deg, #0a0a0a 0%, #0d0d0d 100%)">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+      <!-- Section header -->
+      <div class="text-center mb-14 sm:mb-20 fade-up">
+        <p class="text-gold-500 text-xs uppercase tracking-[0.3em] mb-3 font-medium">Co dziś jemy?</p>
+        <h2 class="font-display text-5xl sm:text-6xl md:text-7xl tracking-wide">
+          <span class="text-white">NASZE </span><span class="gold-text">MENU</span>
+        </h2>
+        <p class="text-gray-500 mt-4 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+          Każdy burger tworzony na miejscu, z najlepszych składników. Zero kompromisów.
+        </p>
+      </div>
+
+      <!-- Menu cards grid -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- JS rendered -->
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="text-center mt-14 fade-up">
+        <p class="text-gray-500 text-sm mb-5">Gotowy na uczucie pełnego żołądka?</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="tel:603277353" class="btn-gold rounded-full px-7 py-3.5 text-sm flex items-center gap-2.5">
+            <span><i class="fa-solid fa-phone text-xs"></i></span>
+            <span>Zamów telefonicznie</span>
+          </a>
+          <a href="https://www.pyszne.pl/pl/menu/michel-burger-pizza" target="_blank" rel="noopener" class="btn-outline rounded-full px-7 py-3.5 text-sm flex items-center gap-2.5 font-medium">
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            Pyszne.pl
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════ CONTACT / FOOTER ═══════════════════════════ -->
+  <footer id="kontakt" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+
+        <!-- Brand -->
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/30">
+              <span class="text-dark-900 font-bold" style="font-family:'Bebas Neue'">M</span>
+            </div>
+            <span class="font-display text-2xl tracking-widest gold-text">MichelBurger</span>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed max-w-xs">
+            Rzemieślnicze burgery z wołowiny premium. Smak, który zostaje w pamięci.
+          </p>
+          <div class="flex items-center gap-4 mt-6">
+            <a href="https://www.facebook.com/profile.php?id=61579210587720&sk=about" target="_blank" class="w-9 h-9 rounded-full border border-gold-500/20 flex items-center justify-center text-gray-500 hover:text-gold-400 hover:border-gold-500/50 transition-all duration-200">
+              <i class="fab fa-facebook-f text-xs"></i>
+            </a>
+            
+          </div>
+        </div>
+
+        <!-- Contact info -->
+        <div class="md:col-span-1">
+          <h3 class="text-white font-semibold uppercase tracking-widest text-xs mb-5 text-gold-500">Kontakt</h3>
+          <div class="space-y-4">
+            <a href="tel:603277353" class="flex items-start gap-3 group">
+              <div class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-gold-500/20 transition-colors">
+                <i class="fa-solid fa-phone text-gold-500 text-xs"></i>
+              </div>
+              <div>
+                <div class="text-gray-300 text-sm group-hover:text-gold-300 transition-colors font-medium">603 277 353</div>
+                <div class="text-gray-600 text-xs mt-0.5">Zadzwoń i zamów</div>
+              </div>
+            </a>
+            <a href="https://www.pyszne.pl/pl/menu/michel-burger-pizza" target="_blank" rel="noopener" class="flex items-start gap-3 group">
+              <div class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-gold-500/20 transition-colors">
+                <i class="fa-solid fa-bag-shopping text-gold-500 text-xs"></i>
+              </div>
+              <div>
+                <div class="text-gray-300 text-sm group-hover:text-gold-300 transition-colors font-medium">Pyszne.pl</div>
+                <div class="text-gray-600 text-xs mt-0.5">Zamów online z dostawą</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="md:col-span-1">
+          <h3 class="text-white font-semibold uppercase tracking-widest text-xs mb-5 text-gold-500">Adres</h3>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <i class="fa-solid fa-location-dot text-gold-500 text-xs"></i>
+            </div>
+            <div>
+              <div class="text-gray-300 text-sm font-medium leading-relaxed">
+                Al. Najświętszej Maryi Panny 37/17<br />
+                42-202 Częstochowa
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=MichelBurger+Częstochowa" target="_blank" rel="noopener"
+                 class="text-gold-500 text-xs mt-2 inline-flex items-center gap-1.5 hover:text-gold-300 transition-colors">
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                Otwórz w Mapach
+              </a>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="mt-5 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <i class="fa-regular fa-clock text-gold-500 text-xs"></i>
+            </div>
+            <div>
+              <div class="text-gray-300 text-sm font-medium">Pon – Niedz</div>
+              <div class="text-gray-500 text-xs mt-0.5">11:00 – 22:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="divider mb-6"></div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-gray-600 text-xs">
+        <span>© 2025 MichelBurger. Wszelkie prawa zastrzeżone.</span>
+        <span class="flex items-center gap-1.5">
+          Zrobione z <i class="fa-solid fa-heart text-gold-600 text-xs"></i> w Częstochowie
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════ JAVASCRIPT ═══════════════════════════ -->
+  <script>
+    // ─── POBIERANIE DANYCH Z ZEWNĘTRZNEGO JSON ───
+    async function fetchMenu() {
+      try {
+        const response = await fetch('menu.json');
+        if (!response.ok) throw new Error('Nie udało się załadować menu');
+        const menuItems = await response.json();
+        renderMenu(menuItems);
+      } catch (error) {
+        console.error('Błąd pobierania menu:', error);
+        document.getElementById('menu-grid').innerHTML = '<p class="text-red-500">Błąd ładowania menu.</p>';
+      }
+    }
+
+    // ─── RENDER MENU ───
+    function renderMenu(menuItems) {
+      const grid = document.getElementById('menu-grid');
+      grid.innerHTML = menuItems.map((item, i) => `
+        <div class="menu-card rounded-2xl p-6 fade-up" style="transition-delay: ${i * 80}ms">
+          <div class="flex items-start justify-between mb-4">
+            <div class="text-4xl leading-none hero-emoji" style="animation-delay: ${i * 0.4}s">${item.icon}</div>
+            <div class="flex flex-col items-end gap-2">
+              <span class="price-badge rounded-full px-3 py-1 text-sm font-semibold tracking-wide">${item.price}</span>
+              <span class="text-gold-600/70 text-xs uppercase tracking-widest font-medium">${item.tag}</span>
+            </div>
+          </div>
+
+          <h3 class="font-display text-2xl sm:text-3xl tracking-wide text-white mb-3 leading-tight">${item.name}</h3>
+
+          <div class="w-8 h-0.5 bg-gradient-to-r from-gold-500 to-transparent mb-3 rounded-full"></div>
+
+          <p class="text-gray-500 text-sm leading-relaxed">${item.desc}</p>
+
+          <a href="tel:603277353" class="mt-5 flex items-center gap-2 text-gold-500 text-xs uppercase tracking-widest font-medium hover:text-gold-300 transition-colors group">
+            <span>Zamów teraz</span>
+            <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      `).join('');
+
+      setTimeout(() => observeFadeUps(), 100);
+    }
+
+    // ─── HAMBURGER MENU ───
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+
+    function closeMenu() {
+      menuOpen = false;
+      mobileMenu.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      const lines = menuToggle.querySelectorAll('.hamburger-line');
+      lines[0].style.transform = '';
+      lines[1].style.opacity = '1';
+      lines[2].style.transform = '';
+      lines[2].style.width = '1rem';
+    }
+
+    menuToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        mobileMenu.classList.remove('hidden');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        const lines = menuToggle.querySelectorAll('.hamburger-line');
+        lines[0].style.transform = 'translateY(8px) rotate(45deg)';
+        lines[1].style.opacity = '0';
+        lines[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+        lines[2].style.width = '1.5rem';
+      } else {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (menuOpen && !mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => closeMenu());
+    });
+
+    // ─── SCROLL ANIMATIONS ───
+    function observeFadeUps() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.fade-up:not(.visible)').forEach(el => observer.observe(el));
+    }
+
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.style.borderBottomColor = 'rgba(251, 191, 36, 0.25)';
+      } else {
+        nav.style.borderBottomColor = 'rgba(251, 191, 36, 0.15)';
+      }
+    });
+
+    // ─── INIT ───
+    fetchMenu();
+    observeFadeUps();
+    // ─── OBSŁUGA PRZYCISKÓW TELEFONU (PC vs MOBILE - NAPRAWIONE) ───
+    document.body.addEventListener('click', function(e) {
+      // Sprawdzamy, czy kliknięto w link z "tel:" (lub w ikonkę wewnątrz niego)
+      const btn = e.target.closest('a[href^="tel:"]');
+      
+      // Jeśli kliknięto w taki link ORAZ jesteśmy na komputerze (szerokość > 768px)
+      if (btn && window.innerWidth > 768) {
+        e.preventDefault(); // Blokujemy apkę do dzwonienia
+        
+        const phoneNumber = btn.getAttribute('href').replace('tel:', '');
+        
+        // Kopiujemy i zmieniamy tekst
+        navigator.clipboard.writeText(phoneNumber).then(() => {
+          const originalHTML = btn.innerHTML;
+          // Dodajemy wizualny feedback zachowując styl Tailwind
+          btn.innerHTML = `<span class="text-gold-300"><i class="fa-solid fa-check"></i> Skopiowano!</span>`;
+          
+          setTimeout(() => {
+            btn.innerHTML = originalHTML;
+          }, 2000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+</body>
+</html>

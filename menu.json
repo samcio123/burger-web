@@ -1,0 +1,72 @@
+[
+  {
+    "name": "MichelBurger",
+    "price": "38 zł",
+    "desc": "Klasyk: bułka brioche, 200g wołowiny, ser cheddar, sos burgerowy, pikle, pomidor, cebula grillowana.",
+    "icon": "🍔",
+    "tag": "Klasyk"
+  },
+  {
+    "name": "SmashBurger",
+    "price": "41 zł",
+    "desc": "Bułka brioche, wołowina 2x 100g, cheddar, cebula grillowana, sos burgerowy i serowy, bekon, relish.",
+    "icon": "🔥",
+    "tag": "Bestseller"
+  },
+  {
+    "name": "Cheeseburger",
+    "price": "38 zł",
+    "desc": "Bułka brioche, 2x 100g wołowiny, podwójny ser cheddar, sos burgerowy, pikle, roszponka.",
+    "icon": "🧀",
+    "tag": "Klasyk"
+  },
+  {
+    "name": "BBQBurger",
+    "price": "41 zł",
+    "desc": "Bułka brioche, 200g wołowiny, cheddar, sos BBQ, cebula grillowana, relish, bekon, pomidor.",
+    "icon": "🤠",
+    "tag": "Dymny"
+  },
+  {
+    "name": "JalapenoBurger",
+    "price": "41 zł",
+    "desc": "Bułka brioche, 200g mięsa, sos jalapeno, kiełbasa chorizo, sos burgerowy, papryczki jalapeno.",
+    "icon": "🌶️",
+    "tag": "Pikantny"
+  },
+  {
+    "name": "BlueBurger",
+    "price": "41 zł",
+    "desc": "Bułka brioche, 200g wołowiny, ser blue (lazur), bekon, sos czosnkowy, cebula grillowana, pikle.",
+    "icon": "🫐",
+    "tag": "Wykwintny"
+  },
+  {
+    "name": "Kacburger",
+    "price": "42 zł",
+    "desc": "Bułka brioche, 2x 100g wołowiny, sos sriracha, ziemniaki hash brown, podwójny cheddar, bekon, jajo sadzone.",
+    "icon": "🍳",
+    "tag": "Potężny"
+  },
+  {
+    "name": "Macho Nacho Burger",
+    "price": "42 zł",
+    "desc": "Bułka brioche, 200g wołowiny, sos serowy, jalapeno, pomidor, sriracha, guacamole, nachos, nduja.",
+    "icon": "🌮",
+    "tag": "Meksyk"
+  },
+  {
+    "name": "Juicy Lucy Burger",
+    "price": "38 zł",
+    "desc": "Bułka brioche, 200g wołowiny z serem w środku, sos burgerowy, ogórki, cheddar topiony.",
+    "icon": "🤤",
+    "tag": "Serowy"
+  },
+  {
+    "name": "TeriyakiBurger",
+    "price": "41 zł",
+    "desc": "Bułka brioche, 200g wołowiny, cheddar, grillowany ananas, czerwona cebula, sos teriyaki.",
+    "icon": "🍍",
+    "tag": "Słodko-Słony"
+  }
+]
